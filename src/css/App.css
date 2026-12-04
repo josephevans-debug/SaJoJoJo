@@ -1,0 +1,16 @@
+.LoginPage,
+.RegisterPage {
+    padding: 16px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.LoginPage label,
+.RegisterPage label {
+    margin-right: 12px;
+}
+
+.LoginPage input,
+.RegisterPage input {
+    margin-left: 4px;
+}

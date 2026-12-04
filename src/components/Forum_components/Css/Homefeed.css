@@ -1,3 +1,14 @@
 .homefeed{
     background-color: aqua;
 }
+
+.Loadmore {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #344955;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}

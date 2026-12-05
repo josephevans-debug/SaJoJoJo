@@ -4,10 +4,10 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import postRoutes from "./routes/posts.js";
 import { requireAuth } from "./middleware/auth.js";
 // import { readFile } from "node:fs/promises";
-import { sequelize, User } from "./db.js";
+import { sequelize, User, Post } from "./db.js";
+import { Op } from "sequelize";
 
 const app = express();
 const PORT = 5000;
@@ -20,7 +20,23 @@ app.get("/api/health", (req, res) => {
   res.json({ message: "Server is running" });
 });
 
-app.use("/api", postRoutes);
+app.get("/api/posts", async (req, res) => {
+  const posts = await Post.findAll({
+    include: { model: User, as: "author", attributes: ["username"] },
+    order: [["createdAt", "DESC"]],
+  });
+  res.json(posts);
+});
+
+app.get("/api/posts/:id", async (req, res) => {
+  const post = await Post.findByPk(req.params.id, {
+    include: { model: User, as: "author", attributes: ["username"] },
+  });
+  if (!post) {
+    return res.status(404).json({ error: "Post not found" });
+  }
+  res.json(post);
+});
 
 app.post("/api/register", async (req, res) => {
   const { username, password } = req.body ?? {};
@@ -81,6 +97,24 @@ app.get("/api/me", requireAuth, (req, res) => {
   res.json({ id: req.user.id, username: req.user.username });
 });
 
+app.get("/api/search", async (req, res) => {
+  const q = (req.query.q ?? "").trim();
+  if (q === "") return res.json([]);
+
+  const posts = await Post.findAll({
+    where: {
+      [Op.or]: [
+        { title: { [Op.iLike]: `%${q}%` } },
+        { body:  { [Op.iLike]: `%${q}%` } },
+      ],
+    },
+    include: { model: User, as: "author", attributes: ["username"] },
+    order: [["createdAt", "DESC"]],
+  });
+  res.json(posts);
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+

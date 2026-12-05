@@ -61,3 +61,19 @@
 .Header button:hover {
     background-color: #4a6572;
 }
+
+.Header .Homebtn {
+    display: inline-flex;
+    align-items: center;
+    background-color: #232F34;
+    color: white;
+    text-decoration: none;
+    border-radius: 999px;
+    height: 44px;
+    padding: 0 16px;
+    white-space: nowrap;
+}
+
+.Header .Homebtn:hover {
+    background-color: #4a6572;
+}

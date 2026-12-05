@@ -3,7 +3,6 @@ import { Post, User } from "../db.js";
 const author = { model: User, as: "author", attributes: ["username"] };
 
 export default function postRoutes(app) {
-  // GET /api/posts?page=1&limit=10
   app.get("/api/posts", async (req, res) => {
     const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
     const limit = Math.min(

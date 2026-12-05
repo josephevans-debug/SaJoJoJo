@@ -12,3 +12,10 @@
     border-radius: 999px;
     cursor: pointer;
 }
+
+
+.Nomatch {
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}

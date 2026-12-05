@@ -1,4 +1,6 @@
 import './Css/Header.css'
+import Search from './Search'
+import { Link } from 'react-router-dom'
 import axios from 'axios'
 
 function Header({ user, onLogout }) {
@@ -10,13 +12,9 @@ function Header({ user, onLogout }) {
     return(
         <header className="Header">
             <div className="Headerleft">
-                <button className="Homebtn">Home</button>
+                <Link to="/" className="Homebtn">Home</Link>
             </div>
-            <input
-                className="Searchbar"
-                type="search"
-                placeholder="Search"
-            />
+            <Search />
             <div className="Headerright">
                 {user && (
                     <>

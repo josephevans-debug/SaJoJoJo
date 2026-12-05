@@ -24,8 +24,14 @@
     justify-content: flex-end;
 }
 
-.Searchbar {
+.Searchform {
+    display: flex;
     flex: 0 1 600px;
+    min-width: 0;
+}
+
+.Searchbar {
+    flex: 1;
     min-width: 0;
     background-color: #232F34;
     color: white;
@@ -59,6 +65,22 @@
 }
 
 .Header button:hover {
+    background-color: #4a6572;
+}
+
+.Header .Homebtn {
+    display: inline-flex;
+    align-items: center;
+    background-color: #232F34;
+    color: white;
+    text-decoration: none;
+    border-radius: 999px;
+    height: 44px;
+    padding: 0 16px;
+    white-space: nowrap;
+}
+
+.Header .Homebtn:hover {
     background-color: #4a6572;
 }
 

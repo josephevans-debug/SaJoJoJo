@@ -5,6 +5,7 @@ import { Routes, Route } from "react-router-dom";
 import PostPage from "./components/pages/PostPage.jsx";
 import { useState, useEffect } from "react";
 import LoginPage from "./components/pages/Login.js";
+import RegisterPage from "./components/pages/Register.js";
 
 function App() {
   //  const API_BASE = "http://localhost:3000/api";
@@ -20,11 +21,12 @@ function App() {
 
   return (
     <>
-      <Header user={user} />
+      <Header user={user} onLogout={() => setUser(null)} />
       <Routes>
         <Route path="/" element={<Homefeed />} />
         <Route path="/post/:id" element={<PostPage />} />
         <Route path="/login" element={<LoginPage onLogin={setUser} />} />
+        <Route path="/register" element={<RegisterPage />} />
       </Routes>
     </>
   );

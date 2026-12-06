@@ -47,7 +47,12 @@ function Header({ user, onLogout }) {
             <Search />
             <div className="Headerright">
                 {!user && <Link to="/login" state={{ from }} className="Loginbtn">Log in</Link>}
-                <button className="Createbtn">Create Post</button>
+                <button
+                    className="Createbtn"
+                    onClick={() => user ? navigate('/create') : navigate('/login', { state: { from: '/create' } })}
+                >
+                    Create Post
+                </button>
                 {user && (
                     <div className="Profile" ref={menuRef}>
                         <button

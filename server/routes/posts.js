@@ -1,9 +1,10 @@
-import { Post, User } from "../db.js";
+import { Post, User, Like } from "../db.js";
+import { optionalAuth, requireAuth } from "../middleware/auth.js";
 
 const author = { model: User, as: "author", attributes: ["username"] };
 
 export default function postRoutes(app) {
-  app.get("/api/posts", async (req, res) => {
+  app.get("/api/posts", optionalAuth, async (req, res) => {
     const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
     const limit = Math.min(
       Math.max(parseInt(req.query.limit, 10) || 10, 1),
@@ -19,17 +20,49 @@ export default function postRoutes(app) {
       offset: (page - 1) * limit,
     });
     res.json({
-      posts: rows.slice(0, limit),
+      posts: await addLikes(rows.slice(0, limit), req.user),
       page,
       hasMore: rows.length > limit,
     });
   });
 
-  app.get("/api/posts/:id", async (req, res) => {
+  app.get("/api/posts/:id", optionalAuth, async (req, res) => {
     const post = await Post.findByPk(req.params.id, { include: author });
     if (!post) {
       return res.status(404).json({ error: "Post not found" });
     }
-    res.json(post);
+    const [withLikes] = await addLikes([post], req.user);
+    res.json(withLikes);
+  });
+
+  app.post("/api/posts/:id/like", requireAuth, async (req, res) => {
+    const postId = Number(req.params.id);
+    const post = await Post.findByPk(postId);
+    if (!post) {
+      return res.status(404).json({error: "Post not found"});
+    }
+
+    const existing = await Like.findOne({ where: { userId: req.user.id, postId } });
+    if (existing) {
+      await existing.destroy();
+    } else {
+      await Like.create({ userId: req.user.id, postId});
+    }
+
+    const likeCount = await Like.count({ where: { postId }});
+    res.json({ liked: !existing, likeCount });
+  });
+}
+
+export async function addLikes(posts, user) {
+  const likes = await Like.findAll({ where: { postId: posts.map(p => p.id) } });
+
+  return posts.map(post => {
+    const postLikes = likes.filter(l => l.postId === post.id);
+    return {
+      ...post.toJSON(),
+      likeCount: postLikes.length,
+      likedByMe: user ? postLikes.some(l => l.userId === user.id) : false,
+    };
   });
 }

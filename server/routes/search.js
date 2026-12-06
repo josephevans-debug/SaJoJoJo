@@ -1,10 +1,12 @@
 import { Op } from "sequelize";
 import { Post, User } from "../db.js";
+import { optionalAuth } from "../middleware/auth.js";
+import { addLikes } from "./posts.js";
 
 const author = { model: User, as: "author", attributes: ["username"] };
 
 export default function searchRoutes(app) {
-  app.get("/api/search", async (req, res) => {
+  app.get("/api/search", optionalAuth, async (req, res) => {
     const q = String(req.query.q ?? "").trim();
     const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
     const limit = Math.min(
@@ -29,7 +31,7 @@ export default function searchRoutes(app) {
       offset: (page - 1) * limit,
     });
     res.json({
-      posts: rows.slice(0, limit),
+      posts: await addLikes(rows.slice(0, limit), req.user),
       page,
       hasMore: rows.length > limit,
     });

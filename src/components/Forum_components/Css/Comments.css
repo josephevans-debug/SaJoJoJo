@@ -1,0 +1,43 @@
+.Comments {
+    max-width: 600px;
+    margin: 16px auto;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.Comments textarea {
+    display: block;
+    width: 100%;
+    min-height: 80px;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+
+.Replies {
+    margin: 8px 0 16px;
+    padding-left: 16px;
+    border-left: 2px solid #4a6572;
+}
+
+.Replies:empty {
+    display: none;
+}
+
+.Commentlogin {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #344955;
+    color: white;
+    border-radius: 999px;
+    font-size: 13.333px;
+    text-decoration: none;
+}
+
+.Commentlogin:hover {
+    background-color: #4a6572;
+}
+
+.Commentlogin:focus {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}

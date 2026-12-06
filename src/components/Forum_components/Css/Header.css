@@ -68,7 +68,10 @@
     background-color: #4a6572;
 }
 
-.Header .Homebtn {
+.Header .Homebtn,
+.Header .Loginbtn {
+    font-family: Arial, sans-serif;
+    font-size: 13.333px;
     display: inline-flex;
     align-items: center;
     background-color: #232F34;
@@ -80,7 +83,8 @@
     white-space: nowrap;
 }
 
-.Header .Homebtn:hover {
+.Header .Homebtn:hover,
+.Header .Loginbtn:hover {
     background-color: #4a6572;
 }
 
@@ -88,4 +92,39 @@
     color: #fff;
     font-family: Arial, sans-serif;
     align-self: center;
+}
+
+
+.Headerleft,
+.Headerright {
+    align-items: center;
+}
+
+.Header button,
+.Header .Homebtn,
+.Header .Loginbtn,
+.Header .Username {
+    font-family: Arial, sans-serif;
+    font-size: 13.333px;
+    line-height: 16px;
+}
+
+.Profile {
+    position: relative;
+}
+
+.Profilemenu {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 160px;
+    padding: 12px;
+    background-color: #344955;
+    border: 2px solid #232F32;
+    border-radius: 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
 }

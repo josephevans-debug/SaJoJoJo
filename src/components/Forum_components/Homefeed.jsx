@@ -4,12 +4,36 @@ import './Css/Homefeed.css'
 import { useSearchParams } from 'react-router-dom';
 
 function Homefeed({ user }) {
-    const [searchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
     const q = searchParams.get('q') || '';
-    return <Feed key={q} q={q} user={user} />;
+    const sort = searchParams.get('sort') === 'new' ? 'new' : 'top';
+
+    function changeSort(newSort) {
+        const params = new URLSearchParams(searchParams); 
+         if (newSort === 'new') {
+             params.set('sort', 'new');
+         } else {
+             params.delete('sort'); 
+         }
+        setSearchParams(params);
+    }
+
+    return (
+        <>
+            <div className="Sortbar">
+                <button className={sort === 'new' ? 'Sortbtn Active' : 'Sortbtn'} onClick={() => changeSort('new')}>
+                    Newest
+                </button>
+                <button className={sort === 'top' ? 'Sortbtn Active' : 'Sortbtn'} onClick={() => changeSort('top')}>
+                    Popular
+                </button>
+            </div>
+            <Feed key={`${q}-${sort}`} q={q} sort={sort} user={user} />
+        </>
+    );
 }
 
-function Feed({ q, user }) {
+function Feed({ q, user, sort }) {
     const [posts, setPosts] = useState([]);
     const [error, setError] = useState('');
     const [page, setPage] = useState(1);
@@ -21,8 +45,8 @@ function Feed({ q, user }) {
             setLoading(true);
             try {
                 const url = q
-                    ? `/api/search?q=${encodeURIComponent(q)}&page=${page}`
-                    : `/api/posts?page=${page}`;
+                    ? `/api/search?q=${encodeURIComponent(q)}&page=${page}&sort=${sort}`
+                    : `/api/posts?page=${page}&sort=${sort}`;
                 const res = await fetch(url);
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || 'Could not load posts');
@@ -37,7 +61,7 @@ function Feed({ q, user }) {
             setLoading(false);
         }
         loadPosts();
-    }, [q, page]);
+    }, [q, page, sort]);
 
     if (error) return <p>{error}</p>;
     if (q && !loading && posts.length === 0) return <p className="Nomatch">No posts match "{q}"</p>;

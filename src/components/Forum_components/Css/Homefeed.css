@@ -13,9 +13,33 @@
     cursor: pointer;
 }
 
-
 .Nomatch {
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
+}
+
+.Sortbar {
+    display: flex;
+    gap: 8px;
+    max-width: 600px;
+    margin: 16px auto 0;
+}
+
+.Sortbtn {
+    background-color: #344955;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.Sortbtn:hover {
+    background-color: #4a6572;
+}
+
+.Sortbtn.Active {
+    background-color: #F9AA33;
+    color: #232F34;
 }

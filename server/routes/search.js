@@ -1,7 +1,7 @@
 import { Op } from "sequelize";
 import { Post, User } from "../db.js";
 import { optionalAuth } from "../middleware/auth.js";
-import { addLikes } from "./posts.js";
+import { addLikes, sortOrder } from "./posts.js";
 
 const author = { model: User, as: "author", attributes: ["username"] };
 
@@ -23,10 +23,7 @@ export default function searchRoutes(app) {
         ],
       },
       include: author,
-      order: [
-        ["createdAt", "DESC"],
-        ["id", "DESC"],
-      ],
+      order: sortOrder(req.query.sort),
       limit: limit + 1,
       offset: (page - 1) * limit,
     });

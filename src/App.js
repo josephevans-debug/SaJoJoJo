@@ -6,6 +6,7 @@ import PostPage from "./components/pages/PostPage.jsx";
 import { useState, useEffect } from "react";
 import LoginPage from "./components/pages/Login.js";
 import RegisterPage from "./components/pages/Register.js";
+import PostForm from "./components/Forum_components/PostForm.jsx";
 
 function App() {
   //  const API_BASE = "http://localhost:3000/api";
@@ -25,6 +26,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Homefeed />} />
         <Route path="/post/:id" element={<PostPage onLoggedOut={setUser} />} />
+        <Route path="/create" element={<PostForm />} />
         <Route path="/login" element={<LoginPage onLogin={setUser} />} />
         <Route path="/register" element={<RegisterPage />} />
       </Routes>

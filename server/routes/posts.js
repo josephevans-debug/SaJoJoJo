@@ -1,4 +1,4 @@
-import { Post, User, Like } from "../db.js";
+import { Post, User, Like, sequelize } from "../db.js";
 import { optionalAuth, requireAuth } from "../middleware/auth.js";
 
 const author = { model: User, as: "author", attributes: ["username"] };
@@ -12,10 +12,7 @@ export default function postRoutes(app) {
     );
     const rows = await Post.findAll({
       include: author,
-      order: [
-        ["createdAt", "DESC"],
-        ["id", "DESC"],
-      ],
+      order: sortOrder(req.query.sort),
       limit: limit + 1,
       offset: (page - 1) * limit,
     });
@@ -100,4 +97,18 @@ export async function addLikes(posts, user) {
       likedByMe: user ? postLikes.some(l => l.userId === user.id) : false,
     };
   });
+}
+
+export function sortOrder(sort) {
+  if (sort === "top") {
+    return [
+      [sequelize.literal('(SELECT COUNT(*) FROM likes WHERE likes.post_id = "Post".id)'), "DESC"],
+      ["createdAt", "DESC"],
+      ["id", "DESC"],
+    ];
+  }
+  return [
+    ["createdAt", "DESC"],
+    ["id", "DESC"],
+  ];
 }

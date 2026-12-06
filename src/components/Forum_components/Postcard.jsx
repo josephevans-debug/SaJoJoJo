@@ -44,8 +44,16 @@ function PostCard({ id, title, text, author, preview = false, likeCount = 0, lik
                 <p className={preview ? 'Preview': undefined}>{text}</p>
             </div>
             <div className='Uibar'>
-                <button className={liked ? 'Likebtn Liked' : 'Likebtn'} onClick={toggleLike}>
-                    {liked ? 'Liked' : 'Like'} · {count}
+                <button
+                    className={liked ? 'Likebtn Liked' : 'Likebtn'}
+                    onClick={toggleLike}
+                    aria-pressed={liked}
+                    aria-label={`${liked ? 'Unlike' : 'Like'} (${count} likes)`}
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+                    </svg>
+                    {count}
                 </button>
                 <button className='Commentbtn' onClick={openComments}>Comment</button>
                 {canDelete && <DeleteButton label="Delete post" onConfirm={deletePost} />}

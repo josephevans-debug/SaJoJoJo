@@ -34,6 +34,10 @@ function Search() {
 
     return (
         <form className="Searchform" onSubmit={handleSubmit}>
+            <svg className="Searchicon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4-4" />
+            </svg>
             <input
                 className="Searchbar"
                 type="search"

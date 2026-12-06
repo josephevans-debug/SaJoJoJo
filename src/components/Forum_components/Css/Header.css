@@ -8,16 +8,16 @@
     background-color: #344955;
     color: white;
     border-bottom: 2px solid #232F32;
-    height: 57px;
-    padding: 0 16px;
+    padding: 10px max(20px, calc((100% - 1200px) / 2));
     box-sizing: border-box;
 }
 
 .Headerleft,
 .Headerright {
     display: flex;
-    flex: 1 0 200px;
-    gap: 8px;
+    flex: 1 0 180px;
+    align-items: center;
+    gap: 10px;
 }
 
 .Headerright {
@@ -25,36 +25,111 @@
 }
 
 .Searchform {
+    position: relative;
     display: flex;
-    flex: 0 1 600px;
+    flex: 1 1 420px;
+    max-width: 560px;
     min-width: 0;
 }
 
 .Searchbar {
     flex: 1;
     min-width: 0;
+    height: 44px;
+    padding: 0 18px 0 44px;
     background-color: #232F34;
     color: white;
     border: none;
     border-radius: 999px;
-    height: 44px;
-    padding: 0 16px;
     box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
 }
 
 .Searchbar::placeholder {
     color: #b0bec5;
 }
 
-.Header button {
+.Searchicon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #90A4AE;
+    stroke-width: 2;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+.Searchbar::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.Searchbar:focus {
+    outline: 2px solid #F9AA33;
+}
+
+.Header button,
+.Header .Homebtn,
+.Header .Loginbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 18px;
     background-color: #232F34;
     color: white;
     border: none;
     border-radius: 999px;
-    height: 44px;
-    padding: 0 16px;
-    cursor: pointer;
+    text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.Header button:hover,
+.Header .Homebtn:hover,
+.Header .Loginbtn:hover {
+    background-color: #4a6572;
+}
+
+.Header .Homebtn {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.Header .Icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.Header .Homebtn .Icon {
+    stroke: #F9AA33;
+}
+
+.Header .Createbtn {
+    background-color: #F9AA33;
+    color: #232F34;
+    font-weight: 700;
+}
+
+.Header .Createbtn:hover {
+    background-color: #FFC566;
 }
 
 .Header .Profilebtn {
@@ -64,49 +139,11 @@
     flex-shrink: 0;
 }
 
-.Header button:hover {
-    background-color: #4a6572;
-}
-
-.Header .Homebtn,
-.Header .Loginbtn {
-    font-family: Arial, sans-serif;
-    font-size: 13.333px;
-    display: inline-flex;
-    align-items: center;
-    background-color: #232F34;
-    color: white;
-    text-decoration: none;
-    border-radius: 999px;
-    height: 44px;
-    padding: 0 16px;
-    white-space: nowrap;
-}
-
-.Header .Homebtn:hover,
-.Header .Loginbtn:hover {
-    background-color: #4a6572;
-}
-
 .Username {
-    color: #fff;
-    font-family: Arial, sans-serif;
     align-self: center;
-}
-
-
-.Headerleft,
-.Headerright {
-    align-items: center;
-}
-
-.Header button,
-.Header .Homebtn,
-.Header .Loginbtn,
-.Header .Username {
-    font-family: Arial, sans-serif;
-    font-size: 13.333px;
-    line-height: 16px;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
 }
 
 .Profile {

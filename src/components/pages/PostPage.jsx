@@ -27,7 +27,8 @@ function PostPage({ onLoggedOut }) {
 
     return (
         <>
-            <PostCard id={post.id} title={post.title} text={post.body} author={post.author?.username} />
+            <PostCard id={post.id} title={post.title} text={post.body} author={post.author?.username}
+            likeCount={post.likeCount} likedByMe={!!post.likedByMe} />
             <Comments key={post.id} postId={post.id} onLoggedOut={onLoggedOut} />
         </>
     );

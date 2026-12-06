@@ -45,7 +45,8 @@ function Feed({ q }) {
     return (
         <div>
             {posts.map(p => (
-                <PostCard key={p.id} id={p.id} title={p.title} text={p.body} author={p.author?.username} preview />
+                <PostCard key={p.id} id={p.id} title={p.title} text={p.body} author={p.author?.username}
+                likeCount={p.likeCount} likedByMe={!!p.likedByMe} preview/>
             ))}
             {hasMore && (
                 <button

@@ -41,6 +41,7 @@
 
 .Clickable {
     cursor: pointer;
+    position: relative;
 }
 
 .Clickable:hover {
@@ -53,4 +54,25 @@
     -webkit-line-clamp: 3;
     line-clamp: 3;
     overflow: hidden;
+}
+
+.Postlink {
+    color: inherit;
+    text-decoration: none;
+}
+
+.Postlink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.Uibar button {
+    position: relative;
+    z-index: 1;
+}
+
+.Uibar .Liked {
+    background-color: #F9AA33;
+    color: #232F34;
 }

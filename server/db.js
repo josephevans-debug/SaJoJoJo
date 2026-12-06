@@ -28,3 +28,7 @@ export const Comment = sequelize.define("Comment", {
 Post.belongsTo(User,    { foreignKey: 'userId', as: 'author'});
 Comment.belongsTo(User, { foreignKey: 'userId', as: 'author'});
 Comment.belongsTo(Post, { foreignKey: 'postId' });
+
+export const Like = sequelize.define("Like", {}, { tableName: "likes" });
+Like.belongsTo(User, { foreignKey: 'userId' });
+Like.belongsTo(Post, { foreignKey: 'postId' });

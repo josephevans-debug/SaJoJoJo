@@ -1,32 +1,45 @@
-import { useNavigate } from 'react-router-dom';
-import './Css/Postcard.css'
+import { useNavigate, Link } from 'react-router-dom';
+import './Css/Postcard.css';
+import { useState } from 'react'
 
-function PostCard({ id, title, text, author, preview = false }) {
+function PostCard({ id, title, text, author, preview = false, likeCount = 0, likedByMe= false }) {
     const navigate = useNavigate();
+    const [liked, setLiked] = useState(likedByMe);
+    const [count, setCount] = useState(likeCount);
 
-    function openPost() {
-        if (preview) {
-            navigate(`/post/${id}`);
-        }
-    }
-    function openComments(e) {
-        e.stopPropagation();
+    function openComments() {
         navigate(`/post/${id}`, { state: { focusComment: true }, replace: !preview });
     }
 
+    async function toggleLike() {
+        const res = await fetch(`/api/posts/${id}/like`, { method: 'POST' });
+        if (res.status === 401) {
+            navigate('/login');
+            return;
+        }
+        const data = await res.json();
+        setLiked(data.liked);
+        setCount(data.likeCount);
+    }
+
     return(
-        <div className={preview ? 'Border Clickable' : 'Border'} onClick={openPost}>
+        <div className={preview ? 'Border Clickable' : 'Border'}>
             <div className="Textbox">
                 {author && <span className="Author">Posted by {author}</span>}
-                <h3>{title}</h3>
+                <h3>
+                    {preview
+                        ? <Link to={`/post/${id}`} className="Postlink">{title}</Link>
+                        : title}
+                </h3>
                 <p className={preview ? 'Preview': undefined}>{text}</p>
             </div>
             <div className='Uibar'>
-                <button className='Likebtn'>Like</button>
+                <button className={liked ? 'Likebtn Liked' : 'Likebtn'} onClick={toggleLike}>
+                    {liked ? 'Liked' : 'Like'} · {count}
+                </button>
                 <button className='Commentbtn' onClick={openComments}>Comment</button>
             </div>
         </div>
-
     )
 }
 

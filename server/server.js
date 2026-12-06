@@ -6,6 +6,7 @@ import postRoutes from "./routes/posts.js";
 import authRoutes from "./routes/auth.js";
 import commentRoutes from "./routes/comments.js";
 import searchRoutes from "./routes/search.js";
+import communityRoutes from "./routes/communities.js";
 // import { readFile } from "node:fs/promises";
 
 const app = express();
@@ -23,6 +24,7 @@ postRoutes(app);
 authRoutes(app);
 commentRoutes(app);
 searchRoutes(app);
+communityRoutes(app);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

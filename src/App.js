@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import LoginPage from "./components/pages/Login.js";
 import RegisterPage from "./components/pages/Register.js";
 import PostForm from "./components/Forum_components/PostForm.jsx";
+import CommunityForm from "./components/Forum_components/CommunityForm.jsx";
 
 function App() {
   //  const API_BASE = "http://localhost:3000/api";
@@ -27,6 +28,7 @@ function App() {
         <Route path="/" element={<Homefeed user={user} />} />
         <Route path="/post/:id" element={<PostPage user={user} onLoggedOut={setUser} />} />
         <Route path="/create" element={<PostForm />} />
+        <Route path="/create-community" element={<CommunityForm />} />
         <Route path="/login" element={<LoginPage onLogin={setUser} />} />
         <Route path="/register" element={<RegisterPage />} />
       </Routes>

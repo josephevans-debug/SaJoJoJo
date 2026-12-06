@@ -1,4 +1,4 @@
-import { Post, User, Like, sequelize } from "../db.js";
+import { Post, User, Like, sequelize, Community } from "../db.js";
 import { optionalAuth, requireAuth } from "../middleware/auth.js";
 
 const author = { model: User, as: "author", attributes: ["username"] };
@@ -34,6 +34,10 @@ export default function postRoutes(app) {
     }
     if (title.length > 100 || body.length > 5000 || community.length > 50) {
       return res.status(400).json({ error: "Title, body or community is too long" });
+    }
+    const exists = await Community.findOne({ where: { name: community } });
+    if (!exists) {
+      return res.status(400).json({ error: "Pick a community from the list" });
     }
     const post = await Post.create({
       title,

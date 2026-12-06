@@ -22,7 +22,7 @@ function Homefeed({ user }) {
 
     return (
         <div className="Feedlayout">
-            <Leftbar />
+            <Leftbar user={user} />
             <div className="Feedpage">
                 <div className="Feedtop">
                     <h1 className="Feedtitle">{q ? `Results for "${q}"` : 'Home'}</h1>

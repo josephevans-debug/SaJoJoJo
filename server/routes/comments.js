@@ -73,4 +73,18 @@ export default function commentRoutes(app) {
     });
     res.status(201).json(comment);
   });
+
+  app.delete("/api/comments/:id", requireAuth, async (req, res) => {
+    const comment = /^\d{1,9}$/.test(req.params.id)
+      ? await Comment.findByPk(req.params.id)
+      : null;
+    if (!comment) {
+      return res.status(404).json({ error: "Comment not found" });
+    }
+    if (comment.userId !== req.user.id) {
+      return res.status(403).json({ error: "You can only delete your own comments" });
+    }
+    await comment.destroy();
+    res.json({ message: "Deleted" });
+  });
 }

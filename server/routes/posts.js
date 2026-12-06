@@ -26,6 +26,27 @@ export default function postRoutes(app) {
     });
   });
 
+  app.post("/api/posts", requireAuth, async (req, res) => {
+    const [title, body, community] = ["title", "body", "community"].map((key) =>
+      typeof req.body?.[key] === "string" ? req.body[key].trim() : ""
+    );
+    if (!title || !body || !community) {
+      return res
+        .status(400)
+        .json({ error: "Title, body and community are required" });
+    }
+    if (title.length > 100 || body.length > 5000 || community.length > 50) {
+      return res.status(400).json({ error: "Title, body or community is too long" });
+    }
+    const post = await Post.create({
+      title,
+      body,
+      community,
+      userId: req.user.id,
+    });
+    res.status(201).json(post);
+  });
+
   app.get("/api/posts/:id", optionalAuth, async (req, res) => {
     const post = await Post.findByPk(req.params.id, { include: author });
     if (!post) {

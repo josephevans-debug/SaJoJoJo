@@ -41,3 +41,7 @@
     outline: 2px solid white;
     outline-offset: 2px;
 }
+
+.Comment button {
+    margin-right: 8px;
+}

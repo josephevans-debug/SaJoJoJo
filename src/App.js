@@ -24,8 +24,8 @@ function App() {
     <>
       <Header user={user} onLogout={() => setUser(null)} />
       <Routes>
-        <Route path="/" element={<Homefeed />} />
-        <Route path="/post/:id" element={<PostPage onLoggedOut={setUser} />} />
+        <Route path="/" element={<Homefeed user={user} />} />
+        <Route path="/post/:id" element={<PostPage user={user} onLoggedOut={setUser} />} />
         <Route path="/create" element={<PostForm />} />
         <Route path="/login" element={<LoginPage onLogin={setUser} />} />
         <Route path="/register" element={<RegisterPage />} />

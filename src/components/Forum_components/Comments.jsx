@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import DeleteButton from './DeleteButton.jsx';
 import './Css/Comments.css';
 
 function CommentForm({ postId, parentId = null, placeholder, label, onPosted, onExpired }) {
@@ -49,11 +50,18 @@ function CommentForm({ postId, parentId = null, placeholder, label, onPosted, on
     );
 }
 
-function Comment({ comment }) {
+function Comment({ comment, canDelete = false, confirmLabel, onDelete }) {
     return (
         <>
             <strong>{comment.author?.username}</strong>
             <p>{comment.body}</p>
+            {canDelete && (
+                <DeleteButton
+                    label="Delete"
+                    confirmLabel={confirmLabel}
+                    onConfirm={() => onDelete(comment.id)}
+                />
+            )}
         </>
     );
 }
@@ -77,7 +85,7 @@ function loggedOutMessage(count) {
     return `${countSentence(count)} ${invite}`.trim();
 }
 
-function Comments({ postId, onLoggedOut }) {
+function Comments({ postId, user, onLoggedOut }) {
     const replyKey = `comment-reply-${postId}`;
     const [data, setData] = useState(null);
     const [loggedOut, setLoggedOut] = useState(null);
@@ -134,6 +142,16 @@ function Comments({ postId, onLoggedOut }) {
         setReplyingTo(replyingTo === id ? null : id);
     }
 
+    async function handleDelete(id) {
+        const res = await fetch(`/api/comments/${id}`, { method: 'DELETE' });
+        if (res.status !== 401 && !res.ok) {
+            const json = await res.json().catch(() => ({}));
+            throw new Error(json.error || 'Could not delete comment');
+        }
+        setReplyingTo(current => (current === id ? null : current));
+        await load();
+    }
+
     async function handleReplied() {
         sessionStorage.removeItem(replyKey);
         setReplyingTo(null);
@@ -169,14 +187,23 @@ function Comments({ postId, onLoggedOut }) {
             {data && !data.hasCommented && <p>{lockedMessage(data.count)}</p>}
             {comments.filter(c => !c.parentId).map(c => (
                 <div key={c.id} className="Comment">
-                    <Comment comment={c} />
+                    <Comment
+                        comment={c}
+                        canDelete={!!user && user.id === c.userId}
+                        confirmLabel={comments.some(r => r.parentId === c.id) ? 'Delete with replies' : 'Confirm delete'}
+                        onDelete={handleDelete}
+                    />
                     <button onClick={() => toggleReply(c.id)}>
                         {replyingTo === c.id ? 'Cancel' : 'Reply'}
                     </button>
                     <div className="Replies">
                         {comments.filter(r => r.parentId === c.id).map(r => (
                             <div key={r.id}>
-                                <Comment comment={r} />
+                                <Comment
+                                    comment={r}
+                                    canDelete={!!user && user.id === r.userId}
+                                    onDelete={handleDelete}
+                                />
                             </div>
                         ))}
                         {replyingTo === c.id && (

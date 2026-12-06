@@ -22,6 +22,7 @@ export const Post = sequelize.define("Post", {
 
 export const Comment = sequelize.define("Comment", {
     body: { type: DataTypes.TEXT, allowNull: false },
+    parentId: { type: DataTypes.INTEGER, allowNull: true },
 }, { tableName: "comments"});
 
 Post.belongsTo(User,    { foreignKey: 'userId', as: 'author'});

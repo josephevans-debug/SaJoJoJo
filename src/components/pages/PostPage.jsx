@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import PostCard from '../Forum_components/Postcard.jsx';
+import Comments from '../Forum_components/Comments.jsx';
 
-function PostPage() {
+function PostPage({ onLoggedOut }) {
     const { id } = useParams();   
     const [post, setPost] = useState(null);
     const [error, setError] = useState('');
@@ -24,7 +25,12 @@ function PostPage() {
     if (error) return <p>{error}</p>;
     if (!post) return <p>Loading...</p>;
 
-    return <PostCard id={post.id} title={post.title} text={post.body} />;
+    return (
+        <>
+            <PostCard id={post.id} title={post.title} text={post.body} author={post.author?.username} />
+            <Comments key={post.id} postId={post.id} onLoggedOut={onLoggedOut} />
+        </>
+    );
 }
 
 export default PostPage;

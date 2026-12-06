@@ -1,12 +1,42 @@
 import './Css/Header.css'
+import { useEffect, useRef, useState } from 'react'
 import Search from './Search'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
 function Header({ user, onLogout }) {
+    const navigate = useNavigate()
+    const { pathname, search, state, key } = useLocation()
+    const from = ['/login', '/register'].includes(pathname) ? state?.from : pathname + search
+
+    const [menuOpen, setMenuOpen] = useState(false)
+    const menuRef = useRef(null)
+
+    useEffect(() => {
+        setMenuOpen(false)
+    }, [key])
+
+    useEffect(() => {
+        if (!menuOpen) return
+        const closeOutside = (e) => {
+            if (!menuRef.current?.contains(e.target)) setMenuOpen(false)
+        }
+        const closeOnEscape = (e) => {
+            if (e.key === 'Escape') setMenuOpen(false)
+        }
+        document.addEventListener('mousedown', closeOutside)
+        document.addEventListener('keydown', closeOnEscape)
+        return () => {
+            document.removeEventListener('mousedown', closeOutside)
+            document.removeEventListener('keydown', closeOnEscape)
+        }
+    }, [menuOpen])
+
     const handleLogout = async () => {
         await axios.post("/api/logout")
+        setMenuOpen(false)
         onLogout()
+        navigate("/")
     }
 
     return(
@@ -16,14 +46,26 @@ function Header({ user, onLogout }) {
             </div>
             <Search />
             <div className="Headerright">
-                {user && (
-                    <>
-                        <span className="Username">{user.username}</span>
-                        <button className="Createbtn" onClick={handleLogout}>Log out</button>
-                    </>
-                )}
+                {!user && <Link to="/login" state={{ from }} className="Loginbtn">Log in</Link>}
                 <button className="Createbtn">Create Post</button>
-                <button className="Profilebtn" aria-label="Profile"></button>
+                {user && (
+                    <div className="Profile" ref={menuRef}>
+                        <button
+                            className="Profilebtn"
+                            aria-label="Profile"
+                            aria-expanded={menuOpen}
+                            onClick={() => setMenuOpen(!menuOpen)}
+                        >
+                            {user.username.charAt(0).toUpperCase()}
+                        </button>
+                        {menuOpen && (
+                            <div className="Profilemenu">
+                                <span className="Username">{user.username}</span>
+                                <button onClick={handleLogout}>Log out</button>
+                            </div>
+                        )}
+                    </div>
+                )}
             </div>
         </header>
     )

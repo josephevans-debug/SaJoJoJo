@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import PostCard from './Postcard.jsx';
 import './Css/Homefeed.css'
 import { useSearchParams } from 'react-router-dom';
+import Leftbar from './Leftbar.jsx';
+import Rightbar from './Rightbar.jsx';
 
 function Homefeed({ user }) {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -19,17 +21,32 @@ function Homefeed({ user }) {
     }
 
     return (
-        <>
-            <div className="Sortbar">
-                <button className={sort === 'new' ? 'Sortbtn Active' : 'Sortbtn'} onClick={() => changeSort('new')}>
-                    Newest
-                </button>
-                <button className={sort === 'top' ? 'Sortbtn Active' : 'Sortbtn'} onClick={() => changeSort('top')}>
-                    Popular
-                </button>
+        <div className="Feedlayout">
+            <Leftbar />
+            <div className="Feedpage">
+                <div className="Feedtop">
+                    <h1 className="Feedtitle">{q ? `Results for "${q}"` : 'Home'}</h1>
+                    <div className="Sortbar">
+                        <button
+                            className={sort === 'top' ? 'Sortbtn Active' : 'Sortbtn'}
+                            aria-pressed={sort === 'top'}
+                            onClick={() => changeSort('top')}
+                        >
+                            Popular
+                        </button>
+                        <button
+                            className={sort === 'new' ? 'Sortbtn Active' : 'Sortbtn'}
+                            aria-pressed={sort === 'new'}
+                            onClick={() => changeSort('new')}
+                        >
+                            Newest
+                        </button>
+                    </div>
+                </div>
+                <Feed key={`${q}-${sort}`} q={q} sort={sort} user={user} />
             </div>
-            <Feed key={`${q}-${sort}`} q={q} sort={sort} user={user} />
-        </>
+            <Rightbar user={user} />
+        </div>
     );
 }
 

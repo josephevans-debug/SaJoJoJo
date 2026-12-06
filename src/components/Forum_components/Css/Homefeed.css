@@ -19,27 +19,87 @@
     text-align: center;
 }
 
+.Feedtop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px auto 0;
+}
+
+.Feedtitle {
+    margin: 0;
+    color: #FFFFFF;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+}
+
 .Sortbar {
     display: flex;
-    gap: 8px;
-    max-width: 600px;
-    margin: 16px auto 0;
+    gap: 6px;
+    padding: 4px;
+    background-color: #232F34;
+    border-radius: 999px;
 }
 
 .Sortbtn {
-    background-color: #344955;
-    color: white;
+    height: 36px;
+    padding: 0 16px;
     border: none;
     border-radius: 999px;
-    padding: 8px 16px;
+    background-color: transparent;
+    color: #CFD8DC;
+    font: inherit;
     cursor: pointer;
 }
 
 .Sortbtn:hover {
-    background-color: #4a6572;
+    color: #FFFFFF;
 }
 
 .Sortbtn.Active {
-    background-color: #F9AA33;
-    color: #232F34;
+    background-color: #4A6572;
+    color: #FFFFFF;
+    font-weight: 600;
 }
+
+.Feedpage {
+    flex: 999 1 400px;
+    min-width: 0;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.Feedpage .Border {
+    max-width: none;
+}
+
+.Feedlayout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.Leftbar {
+    flex: 1 1 140px;
+    max-width: 220px;
+    color: #CFD8DC;
+}
+
+.Rightbar {
+    flex: 1 1 200px;
+    max-width: 300px;
+    color: #CFD8DC;
+}
+
+.Leftbar a,
+.Rightbar a {
+    color: #FFFFFF;
+}
+

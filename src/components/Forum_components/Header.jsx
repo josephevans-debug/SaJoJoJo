@@ -42,7 +42,12 @@ function Header({ user, onLogout }) {
     return(
         <header className="Header">
             <div className="Headerleft">
-                <Link to="/" className="Homebtn">Home</Link>
+                <Link to="/" className="Homebtn">
+                    <svg className="Icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" />
+                    </svg>
+                    Home
+                </Link>
             </div>
             <Search />
             <div className="Headerright">
@@ -51,6 +56,9 @@ function Header({ user, onLogout }) {
                     className="Createbtn"
                     onClick={() => user ? navigate('/create') : navigate('/login', { state: { from: '/create' } })}
                 >
+                    <svg className="Icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
                     Create Post
                 </button>
                 {user && (

@@ -4,7 +4,6 @@ import { requireAuth } from "../middleware/auth.js";
 import { User } from "../db.js";
 
 //This is for writing the methods for authentication ie login , signup and logout
-// write app.get or app.post with the full /api/... path, adding requireAuth where login is needed
 //this way we dont have merge conflicts when 3 people try to write the methods in one server.js file
 
 export default function authRoutes(app) {
@@ -66,6 +65,4 @@ export default function authRoutes(app) {
   app.get("/api/me", requireAuth, (req, res) => {
     res.json({ id: req.user.id, username: req.user.username });
   });
-
-  // app.post("/api/example", requireAuth, async (req, res) => { ... });
 }

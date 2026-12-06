@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function LoginPage({ onLogin }) {
   const [username, setUsername] = useState("");
@@ -8,13 +8,14 @@ function LoginPage({ onLogin }) {
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
       const response = await axios.post("/api/login", { username, password });
       onLogin(response.data);
-      navigate("/");
+      navigate(state?.from || "/", { replace: true });
     } catch {
       setMessage("Login failed");
       setIsError(true);
@@ -41,7 +42,7 @@ function LoginPage({ onLogin }) {
           />
         </label>
         <input type="submit" value="Log In" />
-        <input type="button" value="Sign up" onClick={() => navigate("/register")} />
+        <input type="button" value="Sign up" onClick={() => navigate("/register", { state })} />
       </form>
       {message && <p style={{ color: isError ? "red" : "green" }}>{message}</p>}
     </div>

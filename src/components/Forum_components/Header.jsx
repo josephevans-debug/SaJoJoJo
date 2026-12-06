@@ -1,10 +1,9 @@
-import { useNavigate } from 'react-router-dom'
 import './Css/Header.css'
+import Search from './Search'
+import { Link } from 'react-router-dom'
 import axios from 'axios'
 
 function Header({ user, onLogout }) {
-    const navigate = useNavigate();
-
     const handleLogout = async () => {
         await axios.post("/api/logout")
         onLogout()
@@ -13,13 +12,9 @@ function Header({ user, onLogout }) {
     return(
         <header className="Header">
             <div className="Headerleft">
-                <button className="Homebtn">Home</button>
+                <Link to="/" className="Homebtn">Home</Link>
             </div>
-            <input
-                className="Searchbar"
-                type="search"
-                placeholder="Search"
-            />
+            <Search />
             <div className="Headerright">
                 {user && (
                     <>
@@ -27,7 +22,7 @@ function Header({ user, onLogout }) {
                         <button className="Createbtn" onClick={handleLogout}>Log out</button>
                     </>
                 )}
-                <button className="Createbtn" onClick={() => navigate('/create')}>Create Post</button>
+                <button className="Createbtn">Create Post</button>
                 <button className="Profilebtn" aria-label="Profile"></button>
             </div>
         </header>

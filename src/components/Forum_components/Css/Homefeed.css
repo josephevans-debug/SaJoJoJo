@@ -1,22 +1,28 @@
-.homefeed{
-    background-color: aqua;
-}
-
 .Loadmore {
     display: block;
-    background-color: #344955;
+    background-color: var(--surface-2);
     color: white;
     border: none;
     border-radius: 999px;
     margin: 20px auto;
+    min-height: 44px;
     padding: 10px 20px;
     cursor: pointer;
 }
 
 .Nomatch {
     color: white;
-    font-family: Arial, sans-serif;
     text-align: center;
+}
+
+.Status {
+    color: var(--text-soft);
+    margin: 24px 0;
+    text-align: center;
+}
+
+.Statuserror {
+    color: var(--error);
 }
 
 .Feedtop {
@@ -76,7 +82,7 @@
     align-items: center;
     gap: 10px;
     background-color: transparent;
-    color: #CFD8DC;
+    color: var(--text-soft);
     text-decoration: none;
     border: none;
     border-radius: 10px;
@@ -88,12 +94,12 @@
 
 .Leftbar a:hover,
 .Leftbar button:hover {
-    background-color: #2B3B44;
+    background-color: var(--surface);
     color: white;
 }
 
 .Leftbar a[aria-current="page"] {
-    background-color: #344955;
+    background-color: var(--surface-2);
     color: white;
     font-weight: 600;
 }
@@ -103,7 +109,7 @@
     height: 18px;
     flex-shrink: 0;
     fill: none;
-    stroke: #90A4AE;
+    stroke: var(--text-muted);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -111,11 +117,11 @@
 
 .Leftbar a[aria-current="page"] svg,
 .Leftbar button svg {
-    stroke: #F9AA33;
+    stroke: var(--accent);
 }
 
 .Sidelabel {
-    color: #90A4AE;
+    color: var(--text-muted);
     margin: 18px 14px 6px;
     font-size: 12px;
     font-weight: 600;
@@ -128,7 +134,7 @@
     flex-direction: column;
     flex: 1 1 200px;
     gap: 14px;
-    color: #CFD8DC;
+    color: var(--text-soft);
     margin-top: 24px;
     max-width: 300px;
     font-size: 14px;
@@ -136,8 +142,8 @@
 }
 
 .Rightbar section {
-    background-color: #2B3B44;
-    border: 1px solid #344955;
+    background-color: var(--surface);
+    border: 1px solid var(--surface-2);
     border-radius: 14px;
     padding: 18px 20px;
 }
@@ -165,7 +171,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #4a6572;
+    background-color: var(--line);
     color: white;
     text-decoration: none;
     border-radius: 999px;
@@ -174,5 +180,67 @@
 }
 
 .Rightbar section a:hover {
-    background-color: #577482;
+    background-color: var(--line-hover);
+}
+
+.Closenav,
+.Navbackdrop {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .Rightbar {
+        display: none;
+    }
+
+    .Leftbar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 200;
+        width: min(300px, 85vw);
+        max-width: none;
+        margin: 0;
+        padding: 12px;
+        overflow-y: auto;
+        background-color: var(--surface);
+        border-right: 1px solid var(--line);
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.35);
+        box-sizing: border-box;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.25s;
+    }
+
+    .Leftbar.Open {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+    }
+
+    .Leftbar .Closenav {
+        display: flex;
+        align-self: flex-end;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .Navbackdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 150;
+        background-color: rgba(0, 0, 0, 0.55);
+    }
+}
+
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+    .Leftbar,
+    .Leftbar.Open {
+        transition: none;
+    }
 }

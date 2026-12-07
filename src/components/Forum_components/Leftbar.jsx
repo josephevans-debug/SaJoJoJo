@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
-function Leftbar({ user }) {
+function Leftbar({ user, open = false, onClose }) {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const community = searchParams.get('community');
     const onNewest = searchParams.get('sort') === 'new';
-    const onFeed = useLocation().pathname === '/';
+    const { pathname, key } = useLocation();
+    const onFeed = pathname === '/';
+    const closeRef = useRef(null);
     const [communities, setCommunities] = useState([]);
 
     useEffect(() => {
@@ -14,6 +16,14 @@ function Leftbar({ user }) {
             .then((res) => (res.ok ? res.json() : []))
             .then(setCommunities);
     }, []);
+
+    useEffect(() => {
+        onClose?.();
+    }, [key, onClose]);
+
+    useEffect(() => {
+        if (open) closeRef.current?.focus();
+    }, [open]);
 
     function createCommunity() {
         if (user) {
@@ -24,7 +34,12 @@ function Leftbar({ user }) {
     }
 
     return (
-        <nav className="Leftbar" aria-label="Sections">
+        <nav id="sections-nav" className={open ? 'Leftbar Open' : 'Leftbar'} aria-label="Sections">
+            <button className="Closenav" ref={closeRef} onClick={onClose} aria-label="Close menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
             <Link to="/" aria-current={onFeed && !community && !onNewest ? 'page' : undefined}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M4 17l5-5 4 4 7-8" />

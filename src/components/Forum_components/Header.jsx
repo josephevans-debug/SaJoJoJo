@@ -4,9 +4,10 @@ import Search from './Search'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
-function Header({ user, onLogout }) {
+function Header({ user, onLogout, navOpen, onToggleNav }) {
     const navigate = useNavigate()
     const { pathname, search, state, key } = useLocation()
+    const hasSections = pathname === '/' || pathname.startsWith('/post/')
     const from = ['/login', '/register'].includes(pathname) ? state?.from : pathname + search
 
     const [menuOpen, setMenuOpen] = useState(false)
@@ -22,7 +23,10 @@ function Header({ user, onLogout }) {
             if (!menuRef.current?.contains(e.target)) setMenuOpen(false)
         }
         const closeOnEscape = (e) => {
-            if (e.key === 'Escape') setMenuOpen(false)
+            if (e.key === 'Escape') {
+                setMenuOpen(false)
+                menuRef.current?.querySelector('.Profilebtn')?.focus()
+            }
         }
         document.addEventListener('mousedown', closeOutside)
         document.addEventListener('keydown', closeOnEscape)
@@ -49,6 +53,19 @@ function Header({ user, onLogout }) {
                     Home
                 </Link>
             </div>
+            {hasSections && (
+                <button
+                    className="Menubtn"
+                    aria-label="Open sections menu"
+                    aria-expanded={navOpen}
+                    aria-controls="sections-nav"
+                    onClick={onToggleNav}
+                >
+                    <svg className="Icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                </button>
+            )}
             <Search />
             <div className="Headerright">
                 {!user && <Link to="/login" state={{ from }} className="Loginbtn">Log in</Link>}
@@ -67,12 +84,14 @@ function Header({ user, onLogout }) {
                             className="Profilebtn"
                             aria-label="Profile"
                             aria-expanded={menuOpen}
+                            aria-haspopup="true"
+                            aria-controls="profile-menu"
                             onClick={() => setMenuOpen(!menuOpen)}
                         >
                             {user.username.charAt(0).toUpperCase()}
                         </button>
                         {menuOpen && (
-                            <div className="Profilemenu">
+                            <div className="Profilemenu" id="profile-menu">
                                 <span className="Username">{user.username}</span>
                                 <button onClick={handleLogout}>Log out</button>
                             </div>

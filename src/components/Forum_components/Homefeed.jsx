@@ -54,7 +54,7 @@ function Feed({ q, user, sort, community }) {
         loadPosts();
     }, [q, page, sort, community]);
 
-    if (error) return <p>{error}</p>;
+    if (error) return <p className="Status Statuserror">{error}</p>;
     if (q && !loading && posts.length === 0) return <p className="Nomatch">No posts match "{q}"</p>;
     if (community && !loading && posts.length === 0) return <p className="Nomatch">No posts in c/{community} yet</p>;
 

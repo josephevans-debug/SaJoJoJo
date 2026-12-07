@@ -24,9 +24,11 @@ function LoginPage({ onLogin }) {
 
   return (
     <div className="LoginPage">
+      <h1>Log in</h1>
+      {message && <p className={isError ? "Errormsg" : "Successmsg"}>{message}</p>}
       <form onSubmit={handleSubmit}>
         <label>
-          Username:
+          Username
           <input
             type="text"
             value={username}
@@ -34,17 +36,18 @@ function LoginPage({ onLogin }) {
           />
         </label>
         <label>
-          Password:
+          Password
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </label>
-        <input type="submit" value="Log In" />
-        <input type="button" value="Sign up" onClick={() => navigate("/register", { state })} />
+        <button type="submit">Log in</button>
+        <button type="button" className="Switchbtn" onClick={() => navigate("/register", { state })}>
+          Sign up
+        </button>
       </form>
-      {message && <p style={{ color: isError ? "red" : "lightgreen" }}>{message}</p>}
     </div>
   );
 }

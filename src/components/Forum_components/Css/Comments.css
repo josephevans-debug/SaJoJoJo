@@ -1,40 +1,117 @@
 .Comments {
-    max-width: 600px;
-    margin: 16px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     color: white;
-    font-family: Arial, sans-serif;
+    margin: 14px 0 40px;
+    font-size: 15px;
+    line-height: 1.5;
+    color-scheme: dark;
+}
+
+.Comments form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #2B3B44;
+    border: 1px solid #344955;
+    border-radius: 14px;
+    padding: 16px 20px;
+}
+
+.Comments form p {
+    color: #FF8A80;
+    margin: 0;
+    font-size: 13px;
 }
 
 .Comments textarea {
-    display: block;
-    width: 100%;
-    min-height: 80px;
-    margin-bottom: 8px;
-    box-sizing: border-box;
+    background-color: #1E282C;
+    color: white;
+    border: 1px solid #4a6572;
+    border-radius: 10px;
+    min-height: 90px;
+    padding: 12px 14px;
+    font: inherit;
+    resize: vertical;
 }
 
-.Replies {
-    margin: 8px 0 16px;
-    padding-left: 16px;
-    border-left: 2px solid #4a6572;
+.Comments textarea:focus {
+    border-color: #F9AA33;
+    outline: 1px solid #F9AA33;
 }
 
-.Replies:empty {
-    display: none;
+.Comments textarea::placeholder {
+    color: #90A4AE;
+}
+
+.Comments form button {
+    align-self: flex-end;
+    background-color: #F9AA33;
+    color: #232F34;
+    border: none;
+    border-radius: 999px;
+    height: 40px;
+    margin: 0;
+    padding: 0 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.Comments form button:hover {
+    background-color: #FFC566;
+    color: #232F34;
+}
+
+.Comments form button:disabled {
+    background-color: #344955;
+    color: #90A4AE;
+    cursor: default;
+}
+
+.Locked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border: 1px dashed #4a6572;
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.Locked svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: #F9AA33;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.Locked p {
+    color: #CFD8DC;
+    max-width: 420px;
+    margin: 0;
 }
 
 .Commentlogin {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #344955;
-    color: white;
-    border-radius: 999px;
-    font-size: 13.333px;
+    display: inline-flex;
+    align-items: center;
+    background-color: #F9AA33;
+    color: #232F34;
     text-decoration: none;
+    border-radius: 999px;
+    height: 40px;
+    padding: 0 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
 }
 
 .Commentlogin:hover {
-    background-color: #4a6572;
+    background-color: #FFC566;
 }
 
 .Commentlogin:focus {
@@ -42,6 +119,56 @@
     outline-offset: 2px;
 }
 
+.Comment {
+    background-color: #2B3B44;
+    border: 1px solid #344955;
+    border-radius: 14px;
+    padding: 14px 20px;
+}
+
+.Comment strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.Comment p {
+    color: #CFD8DC;
+    margin: 2px 0 6px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .Comment button {
-    margin-right: 8px;
+    background-color: transparent;
+    color: #b0bec5;
+    border: none;
+    margin-right: 16px;
+    padding: 4px 0;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.Comment button:hover {
+    color: #F9AA33;
+}
+
+.Replies {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-left: 2px solid #344955;
+    margin-top: 10px;
+    padding-left: 16px;
+}
+
+.Replies:empty {
+    display: none;
+}
+
+.Replies form {
+    border: none;
+    padding: 0;
 }

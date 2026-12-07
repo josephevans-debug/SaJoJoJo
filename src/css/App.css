@@ -1,16 +1,101 @@
 .LoginPage,
 .RegisterPage {
-    padding: 16px;
-    color: #fff;
-    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background-color: #2B3B44;
+    color: white;
+    border: 1px solid #344955;
+    border-radius: 14px;
+    width: calc(100% - 40px);
+    max-width: 400px;
+    margin: 48px auto;
+    padding: 28px;
+    font-size: 15px;
+    color-scheme: dark;
+    box-sizing: border-box;
+}
+
+.LoginPage h1,
+.RegisterPage h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+}
+
+.LoginPage form,
+.RegisterPage form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .LoginPage label,
 .RegisterPage label {
-    margin-right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #CFD8DC;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .LoginPage input,
 .RegisterPage input {
-    margin-left: 4px;
+    background-color: #1E282C;
+    color: white;
+    border: 1px solid #4a6572;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.LoginPage input:focus,
+.RegisterPage input:focus {
+    border-color: #F9AA33;
+    outline: 1px solid #F9AA33;
+}
+
+.LoginPage button,
+.RegisterPage button {
+    background-color: #F9AA33;
+    color: #232F34;
+    border: none;
+    border-radius: 999px;
+    height: 44px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.LoginPage button:hover,
+.RegisterPage button:hover {
+    background-color: #FFC566;
+}
+
+.LoginPage .Switchbtn,
+.RegisterPage .Switchbtn {
+    background-color: transparent;
+    color: white;
+    border: 1px solid #4a6572;
+}
+
+.LoginPage .Switchbtn:hover,
+.RegisterPage .Switchbtn:hover {
+    background-color: #344955;
+}
+
+.Errormsg {
+    color: #FF8A80;
+    margin: 0;
+    font-size: 14px;
+}
+
+.Successmsg {
+    color: lightgreen;
+    margin: 0;
+    font-size: 14px;
 }

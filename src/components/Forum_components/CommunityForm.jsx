@@ -38,6 +38,7 @@ function CommunityForm() {
 
     return (
         <form className="PostForm" onSubmit={handleSubmit} noValidate>
+            <h1>Create a community</h1>
             <label htmlFor="name">Community name</label>
             <input
                 id="name"

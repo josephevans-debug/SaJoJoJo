@@ -23,9 +23,11 @@ function RegisterPage() {
 
   return (
     <div className="RegisterPage">
+      <h1>Sign up</h1>
+      {message && <p className={isError ? "Errormsg" : "Successmsg"}>{message}</p>}
       <form onSubmit={handleSubmit}>
         <label>
-          Username:
+          Username
           <input
             type="text"
             value={username}
@@ -33,7 +35,7 @@ function RegisterPage() {
           />
         </label>
         <label>
-          Password:
+          Password
           <input
             type="password"
             autoComplete="new-password"
@@ -41,10 +43,11 @@ function RegisterPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
         </label>
-        <input type="submit" value="Register" />
-        <input type="button" value="Log in" onClick={() => navigate("/login", { state })} />
+        <button type="submit">Sign up</button>
+        <button type="button" className="Switchbtn" onClick={() => navigate("/login", { state })}>
+          Log in
+        </button>
       </form>
-      {message && <p style={{ color: isError ? "red" : "lightgreen" }}>{message}</p>}
     </div>
   );
 }

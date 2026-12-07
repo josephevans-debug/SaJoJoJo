@@ -109,6 +109,7 @@ function PostForm() {
 
     return (
         <form className="PostForm" onSubmit={handleSubmit} noValidate>
+            <h1>Create a post</h1>
             <label htmlFor="community">Community</label>
             <select
                 id="community"

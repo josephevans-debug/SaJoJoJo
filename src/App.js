@@ -3,7 +3,7 @@ import Header from "./components/Forum_components/Header.jsx";
 import Homefeed from "./components/Forum_components/Homefeed.jsx";
 import { Routes, Route } from "react-router-dom";
 import PostPage from "./components/pages/PostPage.jsx";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import LoginPage from "./components/pages/Login.js";
 import RegisterPage from "./components/pages/Register.js";
 import PostForm from "./components/Forum_components/PostForm.jsx";
@@ -15,6 +15,8 @@ function App() {
   //  const [loading, setLoading] = useState(true);
   //  const [error, setError] = useState("");
   const [user, setUser] = useState(null);
+  const [navOpen, setNavOpen] = useState(false);
+  const closeNav = useCallback(() => setNavOpen(false), []);
 
   useEffect(() => {
     fetch("/api/me")
@@ -24,9 +26,9 @@ function App() {
 
   return (
     <>
-      <Header user={user} onLogout={() => setUser(null)} />
+      <Header user={user} onLogout={() => setUser(null)} navOpen={navOpen} onToggleNav={() => setNavOpen(open => !open)} />
       <Routes>
-        <Route element={<Sidelayout user={user} />}>
+        <Route element={<Sidelayout user={user} navOpen={navOpen} onCloseNav={closeNav} />}>
           <Route path="/" element={<Homefeed user={user} />} />
           <Route path="/post/:id" element={<PostPage user={user} onLoggedOut={setUser} />} />
         </Route>

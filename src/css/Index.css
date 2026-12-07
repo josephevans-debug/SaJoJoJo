@@ -1,5 +1,28 @@
+:root {
+    --bg: #1E282C;
+    --surface: #2B3B44;
+    --surface-2: #344955;
+    --ink: #232F34;
+    --edge: #232F32;
+    --line: #4A6572;
+    --line-hover: #577482;
+    --field-border: #6B8796;
+    --text-soft: #CFD8DC;
+    --text-dim: #B0BEC5;
+    --text-muted: #9DB0BA;
+    --accent: #F9AA33;
+    --accent-hover: #FFC566;
+    --error: #FF8A80;
+    --success: #A5D6A7;
+}
+
 body {
     margin: 0;
-    background-color: #1E282C;
+    background-color: var(--bg);
     font-family: Inter, system-ui, sans-serif;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }

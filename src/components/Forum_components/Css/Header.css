@@ -5,9 +5,9 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    background-color: #344955;
+    background-color: var(--surface-2);
     color: white;
-    border-bottom: 2px solid #232F32;
+    border-bottom: 2px solid var(--edge);
     padding: 10px max(20px, calc((100% - 1200px) / 2));
     box-sizing: border-box;
 }
@@ -35,7 +35,7 @@
 .Searchbar {
     flex: 1;
     min-width: 0;
-    background-color: #232F34;
+    background-color: var(--ink);
     color: white;
     border: none;
     border-radius: 999px;
@@ -47,11 +47,11 @@
 }
 
 .Searchbar::placeholder {
-    color: #b0bec5;
+    color: var(--text-dim);
 }
 
 .Searchbar:focus {
-    outline: 2px solid #F9AA33;
+    outline: 2px solid var(--accent);
 }
 
 .Searchbar::-webkit-search-cancel-button {
@@ -67,7 +67,7 @@
     width: 18px;
     height: 18px;
     fill: none;
-    stroke: #90A4AE;
+    stroke: var(--text-muted);
     stroke-width: 2;
     stroke-linecap: round;
     pointer-events: none;
@@ -80,7 +80,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background-color: #232F34;
+    background-color: var(--ink);
     color: white;
     text-decoration: none;
     border: none;
@@ -99,7 +99,7 @@
 .Header button:hover,
 .Header .Homebtn:hover,
 .Header .Loginbtn:hover {
-    background-color: #4a6572;
+    background-color: var(--line);
 }
 
 .Header .Homebtn {
@@ -119,17 +119,21 @@
 }
 
 .Header .Homebtn .Icon {
-    stroke: #F9AA33;
+    stroke: var(--accent);
 }
 
 .Header .Createbtn {
-    background-color: #F9AA33;
-    color: #232F34;
+    background-color: var(--accent);
+    color: var(--ink);
     font-weight: 700;
 }
 
 .Header .Createbtn:hover {
-    background-color: #FFC566;
+    background-color: var(--accent-hover);
+}
+
+.Header .Menubtn {
+    display: none;
 }
 
 .Header .Profilebtn {
@@ -148,20 +152,58 @@
 
 .Profile {
     position: relative;
+    z-index: 10;
 }
 
 .Profilemenu {
     position: absolute;
-    top: 52px;
+    top: calc(100% + 18px);
     right: 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    background-color: #344955;
-    border: 2px solid #232F32;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     min-width: 160px;
     padding: 12px;
     text-align: center;
     overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .Header {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+
+    .Headerleft,
+    .Headerright {
+        flex: 1 1 auto;
+    }
+
+    .Searchform {
+        order: 3;
+        flex: 1 1 calc(100% - 52px);
+        max-width: none;
+    }
+
+    .Header .Menubtn {
+        display: inline-flex;
+        order: 3;
+        flex: 0 0 44px;
+        padding: 0;
+    }
+
+    .Header button,
+    .Header .Homebtn,
+    .Header .Loginbtn {
+        padding: 0 14px;
+    }
+
+    .Header .Profilebtn {
+        padding: 0;
+    }
 }

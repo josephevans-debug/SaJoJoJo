@@ -1,9 +1,9 @@
 .PostForm {
     display: flex;
     flex-direction: column;
-    background-color: #2B3B44;
+    background-color: var(--surface);
     color: white;
-    border: 1px solid #344955;
+    border: 1px solid var(--surface-2);
     border-radius: 14px;
     width: calc(100% - 40px);
     max-width: 640px;
@@ -22,7 +22,7 @@
 }
 
 .PostForm label {
-    color: #CFD8DC;
+    color: var(--text-soft);
     margin: 16px 0 6px;
     font-size: 14px;
     font-weight: 600;
@@ -31,9 +31,9 @@
 .PostForm input,
 .PostForm select,
 .PostForm textarea {
-    background-color: #1E282C;
+    background-color: var(--bg);
     color: white;
-    border: 1px solid #4a6572;
+    border: 1px solid var(--field-border);
     border-radius: 10px;
     padding: 12px 14px;
     font: inherit;
@@ -42,8 +42,8 @@
 .PostForm input:focus,
 .PostForm select:focus,
 .PostForm textarea:focus {
-    border-color: #F9AA33;
-    outline: 1px solid #F9AA33;
+    border-color: var(--accent);
+    outline: 1px solid var(--accent);
 }
 
 .PostForm textarea {
@@ -53,15 +53,15 @@
 }
 
 .PostForm p {
-    color: #FF8A80;
+    color: var(--error);
     margin: 6px 0 0;
     font-size: 13px;
 }
 
 .PostForm button {
     align-self: flex-end;
-    background-color: #F9AA33;
-    color: #232F34;
+    background-color: var(--accent);
+    color: var(--ink);
     border: none;
     border-radius: 999px;
     height: 44px;
@@ -74,11 +74,11 @@
 }
 
 .PostForm button:hover {
-    background-color: #FFC566;
+    background-color: var(--accent-hover);
 }
 
 .PostForm button:disabled {
-    background-color: #344955;
-    color: #90A4AE;
+    background-color: var(--surface-2);
+    color: var(--text-muted);
     cursor: default;
 }

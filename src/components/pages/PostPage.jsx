@@ -23,8 +23,8 @@ function PostPage({ user, onLoggedOut }) {
         loadPost();
     }, [id]);
 
-    if (error) return <p>{error}</p>;
-    if (!post) return <p>Loading...</p>;
+    if (error) return <p className="Status Statuserror">{error}</p>;
+    if (!post) return <p className="Status">Loading...</p>;
 
     return (
         <>

@@ -32,15 +32,17 @@ function PostCard({ id, title, text, author, preview = false, likeCount = 0, lik
         onDeleted(id);
     }
 
+    const Title = preview ? 'h2' : 'h1'
+
     return(
         <div className={preview ? 'Border Clickable' : 'Border'}>
             <div className="Textbox">
                 {author && <span className="Author">Posted by {author}</span>}
-                <h3>
+                <Title>
                     {preview
                         ? <Link to={`/post/${id}`} className="Postlink">{title}</Link>
                         : title}
-                </h3>
+                </Title>
                 <p className={preview ? 'Preview': undefined}>{text}</p>
             </div>
             <div className='Uibar'>

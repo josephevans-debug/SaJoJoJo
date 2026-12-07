@@ -2,55 +2,29 @@ import { useEffect, useState } from 'react';
 import PostCard from './Postcard.jsx';
 import './Css/Homefeed.css'
 import { useSearchParams } from 'react-router-dom';
-import Leftbar from './Leftbar.jsx';
-import Rightbar from './Rightbar.jsx';
 
 function Homefeed({ user }) {
-    const [searchParams, setSearchParams] = useSearchParams();
+    const [searchParams] = useSearchParams();
     const q = searchParams.get('q') || '';
     const sort = searchParams.get('sort') === 'new' ? 'new' : 'top';
+    const community = searchParams.get('community') || '';
 
-    function changeSort(newSort) {
-        const params = new URLSearchParams(searchParams); 
-         if (newSort === 'new') {
-             params.set('sort', 'new');
-         } else {
-             params.delete('sort'); 
-         }
-        setSearchParams(params);
-    }
+    let title = 'Popular';
+    if (q) title = `Results for "${q}"`;
+    else if (community) title = `c/${community}`;
+    else if (sort === 'new') title = 'Newest';
 
     return (
-        <div className="Feedlayout">
-            <Leftbar />
-            <div className="Feedpage">
-                <div className="Feedtop">
-                    <h1 className="Feedtitle">{q ? `Results for "${q}"` : 'Home'}</h1>
-                    <div className="Sortbar">
-                        <button
-                            className={sort === 'top' ? 'Sortbtn Active' : 'Sortbtn'}
-                            aria-pressed={sort === 'top'}
-                            onClick={() => changeSort('top')}
-                        >
-                            Popular
-                        </button>
-                        <button
-                            className={sort === 'new' ? 'Sortbtn Active' : 'Sortbtn'}
-                            aria-pressed={sort === 'new'}
-                            onClick={() => changeSort('new')}
-                        >
-                            Newest
-                        </button>
-                    </div>
-                </div>
-                <Feed key={`${q}-${sort}`} q={q} sort={sort} user={user} />
+        <>
+            <div className="Feedtop">
+                <h1 className="Feedtitle">{title}</h1>
             </div>
-            <Rightbar user={user} />
-        </div>
+            <Feed key={`${q}-${sort}-${community}`} q={q} sort={sort} community={community} user={user} />
+        </>
     );
 }
 
-function Feed({ q, user, sort }) {
+function Feed({ q, user, sort, community }) {
     const [posts, setPosts] = useState([]);
     const [error, setError] = useState('');
     const [page, setPage] = useState(1);
@@ -63,7 +37,7 @@ function Feed({ q, user, sort }) {
             try {
                 const url = q
                     ? `/api/search?q=${encodeURIComponent(q)}&page=${page}&sort=${sort}`
-                    : `/api/posts?page=${page}&sort=${sort}`;
+                    : `/api/posts?page=${page}&sort=${sort}&community=${encodeURIComponent(community)}`;
                 const res = await fetch(url);
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || 'Could not load posts');
@@ -78,10 +52,11 @@ function Feed({ q, user, sort }) {
             setLoading(false);
         }
         loadPosts();
-    }, [q, page, sort]);
+    }, [q, page, sort, community]);
 
     if (error) return <p>{error}</p>;
     if (q && !loading && posts.length === 0) return <p className="Nomatch">No posts match "{q}"</p>;
+    if (community && !loading && posts.length === 0) return <p className="Nomatch">No posts in c/{community} yet</p>;
 
     return (
         <div>

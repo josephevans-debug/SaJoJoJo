@@ -4,12 +4,12 @@
 
 .Loadmore {
     display: block;
-    margin: 20px auto;
-    padding: 10px 20px;
     background-color: #344955;
     color: white;
     border: none;
     border-radius: 999px;
+    margin: 20px auto;
+    padding: 10px 20px;
     cursor: pointer;
 }
 
@@ -29,51 +29,26 @@
 }
 
 .Feedtitle {
+    color: white;
     margin: 0;
-    color: #FFFFFF;
     font-family: 'Space Grotesk', sans-serif;
     font-size: 26px;
     letter-spacing: -0.02em;
 }
 
-.Sortbar {
-    display: flex;
-    gap: 6px;
-    padding: 4px;
-    background-color: #232F34;
-    border-radius: 999px;
-}
-
-.Sortbtn {
-    height: 36px;
-    padding: 0 16px;
-    border: none;
-    border-radius: 999px;
-    background-color: transparent;
-    color: #CFD8DC;
-    font: inherit;
-    cursor: pointer;
-}
-
-.Sortbtn:hover {
-    color: #FFFFFF;
-}
-
-.Sortbtn.Active {
-    background-color: #4A6572;
-    color: #FFFFFF;
-    font-weight: 600;
-}
-
 .Feedpage {
     flex: 999 1 400px;
     min-width: 0;
-    max-width: 760px;
     margin: 0 auto;
+    max-width: 760px;
 }
 
 .Feedpage .Border {
     max-width: none;
+}
+
+.Feedpage > .Border {
+    margin-top: 24px;
 }
 
 .Feedlayout {
@@ -81,25 +56,123 @@
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 24px;
-    max-width: 1200px;
     margin: 0 auto;
+    max-width: 1200px;
     padding: 0 20px;
 }
 
 .Leftbar {
+    display: flex;
+    flex-direction: column;
     flex: 1 1 140px;
+    gap: 4px;
+    margin-top: 24px;
     max-width: 220px;
-    color: #CFD8DC;
-}
-
-.Rightbar {
-    flex: 1 1 200px;
-    max-width: 300px;
-    color: #CFD8DC;
 }
 
 .Leftbar a,
-.Rightbar a {
-    color: #FFFFFF;
+.Leftbar button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: transparent;
+    color: #CFD8DC;
+    text-decoration: none;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
+.Leftbar a:hover,
+.Leftbar button:hover {
+    background-color: #2B3B44;
+    color: white;
+}
+
+.Leftbar a[aria-current="page"] {
+    background-color: #344955;
+    color: white;
+    font-weight: 600;
+}
+
+.Leftbar svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #90A4AE;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.Leftbar a[aria-current="page"] svg,
+.Leftbar button svg {
+    stroke: #F9AA33;
+}
+
+.Sidelabel {
+    color: #90A4AE;
+    margin: 18px 14px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.Rightbar {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 200px;
+    gap: 14px;
+    color: #CFD8DC;
+    margin-top: 24px;
+    max-width: 300px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.Rightbar section {
+    background-color: #2B3B44;
+    border: 1px solid #344955;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.Rightbar h2 {
+    color: white;
+    margin: 0 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+}
+
+.Rightbar p {
+    margin: 0 0 12px;
+}
+
+.Rightbar ol {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding-left: 20px;
+}
+
+.Rightbar section a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #4a6572;
+    color: white;
+    text-decoration: none;
+    border-radius: 999px;
+    height: 44px;
+    font-weight: 600;
+}
+
+.Rightbar section a:hover {
+    background-color: #577482;
+}

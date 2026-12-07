@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Css/PostForm.css";
 
@@ -48,6 +48,13 @@ function PostForm() {
     const [errors, setErrors] = useState({});
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState("");
+    const [communities, setCommunities] = useState([]);
+
+    useEffect(() => {
+        fetch("/api/communities")
+            .then((res) => (res.ok ? res.json() : []))
+            .then(setCommunities);
+    }, []);
 
     function validate() {
         const newErrors = {};
@@ -102,13 +109,18 @@ function PostForm() {
 
     return (
         <form className="PostForm" onSubmit={handleSubmit} noValidate>
+            <h1>Create a post</h1>
             <label htmlFor="community">Community</label>
-            <input
+            <select
                 id="community"
-                type="text"
                 value={community}
                 onChange={(e) => setCommunity(e.target.value)}
-            />
+            >
+                <option value="">Pick a community</option>
+                {communities.map((c) => (
+                    <option key={c.id} value={c.name}>{c.name}</option>
+                ))}
+            </select>
             {errors.community && <p role="alert">{errors.community}</p>}
 
             <label htmlFor="title">Title</label>

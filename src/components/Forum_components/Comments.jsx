@@ -164,7 +164,10 @@ function Comments({ postId, user, onLoggedOut }) {
         <div className="Comments" ref={sectionRef}>
             {error && <p>{error}</p>}
             {loggedOut && (
-                <>
+                <div className="Locked">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z" />
+                    </svg>
                     <p>
                         {expired
                             ? 'Your login expired. Log in again to post. What you typed is saved.'
@@ -173,7 +176,7 @@ function Comments({ postId, user, onLoggedOut }) {
                     <Link to="/login" state={{ from: `/post/${postId}` }} className="Commentlogin">
                         Log in
                     </Link>
-                </>
+                </div>
             )}
             {data && (
                 <CommentForm
@@ -184,7 +187,14 @@ function Comments({ postId, user, onLoggedOut }) {
                     onExpired={handleExpired}
                 />
             )}
-            {data && !data.hasCommented && <p>{lockedMessage(data.count)}</p>}
+            {data && !data.hasCommented && (
+                <div className="Locked">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z" />
+                    </svg>
+                    <p>{lockedMessage(data.count)}</p>
+                </div>
+            )}
             {comments.filter(c => !c.parentId).map(c => (
                 <div key={c.id} className="Comment">
                     <Comment

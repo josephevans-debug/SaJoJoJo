@@ -118,8 +118,11 @@
     stroke-linejoin: round;
 }
 
-.Header .Homebtn .Icon {
-    stroke: var(--accent);
+.Header .Logo {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    fill: var(--accent);
 }
 
 .Header .Createbtn {

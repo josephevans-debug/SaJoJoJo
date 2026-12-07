@@ -1,7 +1,19 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
 function Leftbar({ user }) {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const community = searchParams.get('community');
+    const onNewest = searchParams.get('sort') === 'new';
+    const onFeed = useLocation().pathname === '/';
+    const [communities, setCommunities] = useState([]);
+
+    useEffect(() => {
+        fetch('/api/communities')
+            .then((res) => (res.ok ? res.json() : []))
+            .then(setCommunities);
+    }, []);
 
     function createCommunity() {
         if (user) {
@@ -13,11 +25,35 @@ function Leftbar({ user }) {
 
     return (
         <nav className="Leftbar" aria-label="Sections">
-            <ul>
-                <li><Link to="/">Home</Link></li>
-                <li><Link to="/?sort=new">Newest</Link></li>
-            </ul>
-            <button onClick={createCommunity}>Create community</button>
+            <Link to="/" aria-current={onFeed && !community && !onNewest ? 'page' : undefined}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 17l5-5 4 4 7-8" />
+                </svg>
+                Popular
+            </Link>
+            <Link to="/?sort=new" aria-current={!community && onNewest ? 'page' : undefined}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8" />
+                    <path d="M12 8v4l3 2" />
+                </svg>
+                Newest
+            </Link>
+            <p className="Sidelabel">Communities</p>
+            <button onClick={createCommunity}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+                Create community
+            </button>
+            {communities.map((c) => (
+                <Link
+                    key={c.id}
+                    to={`/?community=${encodeURIComponent(c.name)}`}
+                    aria-current={c.name === community ? 'page' : undefined}
+                >
+                    c/{c.name}
+                </Link>
+            ))}
         </nav>
     );
 }

@@ -10,7 +10,9 @@ export default function postRoutes(app) {
       Math.max(parseInt(req.query.limit, 10) || 10, 1),
       50
     );
+    const community = typeof req.query.community === "string" ? req.query.community : "";
     const rows = await Post.findAll({
+      where: community ? { community } : {},
       include: author,
       order: sortOrder(req.query.sort),
       limit: limit + 1,

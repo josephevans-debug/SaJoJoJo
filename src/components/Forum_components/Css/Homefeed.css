@@ -183,7 +183,7 @@
     background-color: var(--line-hover);
 }
 
-.Closenav,
+.Leftbar .Closenav,
 .Navbackdrop {
     display: none;
 }

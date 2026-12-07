@@ -47,8 +47,8 @@ function Header({ user, onLogout, navOpen, onToggleNav }) {
         <header className="Header">
             <div className="Headerleft">
                 <Link to="/" className="Homebtn">
-                    <svg className="Icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" />
+                    <svg className="Logo" viewBox="0 0 512 512" aria-hidden="true">
+                        <path d="M274 48H426A30 30 0 0 1 456 78V128C456 160.86 453.37 192.26 448.23 222H286A12 12 0 0 1 274 210ZM274 270A12 12 0 0 1 286 258L440.57 258C414.85 359.21 357.63 438.28 274 486.34ZM238 48H86A30 30 0 0 0 56 78V128C56 160.86 58.63 192.26 63.77 222H226A12 12 0 0 0 238 210ZM238 270A12 12 0 0 0 226 258L71.43 258C97.15 359.21 154.37 438.28 238 486.34Z" />
                     </svg>
                     Home
                 </Link>
